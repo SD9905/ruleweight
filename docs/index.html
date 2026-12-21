@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuleWeight — your AI agent rules, weighed</title>
+  <meta name="description" content="RuleWeight is a zero-dependency CLI that weighs CLAUDE.md, AGENTS.md, Cursor and Copilot rules before they eat your AI coding context.">
+  <meta name="theme-color" content="#07110c">
+  <meta property="og:title" content="RuleWeight — your AI agent reads your rules before your code">
+  <meta property="og:description" content="See how much your always-on AI coding instructions cost, where they repeat, and what to trim first.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sd9905.github.io/ruleweight/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23d5ff5f'/%3E%3Cpath d='M17 42 31 15l7 12 9-7-5 22H17Z' fill='%2307110c'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #f3f8f0;
+      --muted: #a1b8aa;
+      --bg: #07110c;
+      --panel: #0c1b14;
+      --panel-2: #10241a;
+      --line: #244335;
+      --lime: #d5ff5f;
+      --green: #80d5a3;
+      --amber: #ffd18a;
+      --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --radius: 20px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 480px at 85% -8%, rgba(213,255,95,.12), transparent 65%),
+        radial-gradient(700px 500px at -10% 30%, rgba(61,168,126,.11), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--lime); text-underline-offset: 3px; }
+    a:hover { color: #ecffb0; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(7,17,12,.82); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: .02em; color: var(--ink); text-decoration: none; }
+    .brand-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--lime); color: var(--bg); border-radius: 8px; font-weight: 950; }
+    nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .93rem; }
+    nav a:hover { color: var(--ink); }
+    .hero { padding: 88px 0 56px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 44px; align-items: center; }
+    .eyebrow { margin: 0 0 16px; color: var(--green); font-weight: 750; letter-spacing: .15em; text-transform: uppercase; font-size: .76rem; }
+    h1 { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.03; letter-spacing: -.045em; margin: 0 0 24px; text-wrap: balance; }
+    h1 span { color: var(--lime); display: block; }
+    .lede { font-size: clamp(1.05rem, 1.65vw, 1.28rem); color: #c1d0c5; max-width: 680px; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 12px 18px; font-weight: 750; text-decoration: none; border: 1px solid transparent; }
+    .btn.primary { background: var(--lime); color: #0a160f; }
+    .btn.primary:hover { background: #e4ff8c; color: #07110c; }
+    .btn.ghost { border-color: var(--line); color: var(--ink); background: rgba(16,36,26,.66); }
+    .btn.ghost:hover { border-color: var(--green); }
+    small { color: var(--muted); }
+    .terminal { margin: 0; background: #050b08; border: 1px solid #284536; border-radius: 13px; padding: 16px 18px; font: 14px/1.5 var(--mono); color: #d6f78f; overflow: auto; }
+    .terminal .dim { color: #7f9c8a; }
+    .report { background: linear-gradient(145deg, #10251b, #09150f); border: 1px solid #2f5842; border-radius: 22px; padding: 26px; box-shadow: 0 28px 70px rgba(0,0,0,.36); }
+    .report-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; font: 700 12px/1.2 var(--mono); letter-spacing: .14em; color: #8ba898; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); }
+    .report-row { margin-bottom: 20px; }
+    .report-label { display: flex; justify-content: space-between; gap: 16px; color: #c5d6c9; margin-bottom: 8px; }
+    .report-label strong { color: var(--ink); font-family: var(--mono); font-weight: 600; }
+    .bar { height: 9px; border-radius: 99px; background: #193325; overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: var(--lime); }
+    .pill { display: inline-block; padding: 5px 11px; border-radius: 99px; background: #342b13; border: 1px solid #7d6a3d; color: var(--amber); font-size: .8rem; font-weight: 700; }
+    .report-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; color: var(--muted); font-size: .83rem; }
+    section { padding: 62px 0; }
+    .section-title { margin: 0 0 12px; font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.12; letter-spacing: -.03em; }
+    .section-lede { color: var(--muted); max-width: 760px; margin: 0 0 32px; font-size: 1.05rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: linear-gradient(155deg, rgba(17,39,28,.9), rgba(9,22,15,.92)); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .card .num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: rgba(213,255,95,.12); color: var(--lime); font-family: var(--mono); font-size: .88rem; margin-bottom: 18px; }
+    .card h3 { margin: 0 0 10px; font-size: 1.16rem; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; align-items: start; }
+    .list { padding: 0; margin: 20px 0 0; list-style: none; display: grid; gap: 12px; color: #c1d0c5; }
+    .list li { padding-left: 27px; position: relative; }
+    .list li::before { content: "→"; color: var(--lime); position: absolute; left: 0; font-weight: 800; }
+    .check { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 16px; }
+    .check li { color: #c1d0c5; padding-left: 22px; position: relative; font-size: .94rem; }
+    .check li::before { content: "✓"; position: absolute; left: 0; color: var(--lime); font-weight: 800; }
+    .panel { background: rgba(11,27,19,.76); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .code-tabs { display: grid; gap: 12px; margin-top: 22px; }
+    .code-tabs .terminal { white-space: pre; }
+    .demo-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 18px; }
+    textarea { width: 100%; min-height: 244px; resize: vertical; background: #050b08; color: var(--ink); border: 1px solid #2a4c3a; border-radius: 13px; padding: 16px; font: 13px/1.55 var(--mono); }
+    textarea:focus { outline: 2px solid var(--lime); outline-offset: 2px; }
+    .meter { background: #07120d; border: 1px solid #2a4c3a; border-radius: 13px; padding: 20px; }
+    .meter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric { background: #0e2017; border: 1px solid #1e3d2e; border-radius: 12px; padding: 14px; }
+    .metric strong { display: block; color: var(--ink); font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.25; }
+    .metric span { color: var(--muted); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+    .verdict { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: rgba(213,255,95,.09); border: 1px solid rgba(213,255,95,.22); color: #e1f5b0; font-weight: 650; }
+    .verdict.bad { background: rgba(255,209,138,.09); border-color: rgba(255,209,138,.25); color: #ffdfae; }
+    .tiny { font-size: .83rem; color: var(--muted); }
+    .cta { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; background: linear-gradient(135deg, #c8f56a 0%, #a9e873 48%, #7ed7a3 100%); color: #07110c; border-radius: 26px; padding: 36px; }
+    .cta h2 { font-size: clamp(1.8rem, 3.4vw, 3.05rem); letter-spacing: -.04em; line-height: 1.08; margin: 0 0 14px; }
+    .cta p { margin: 0; color: #183722; font-size: 1.05rem; }
+    .cta .btn.dark { background: #07110c; color: var(--ink); border-color: #07110c; }
+    .cta .btn.dark:hover { background: #143021; color: var(--ink); }
+    .cta .btn.outline { border-color: rgba(7,17,12,.35); color: #07110c; }
+    .cta .btn.outline:hover { background: rgba(255,255,255,.2); color: #07110c; }
+    .cta small { display: block; margin-top: 14px; color: #24432e; }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 16px; margin-top: 24px; }
+    .contact-grid a { display: flex; flex-direction: column; gap: 2px; padding: 13px 16px; text-decoration: none; border-radius: 12px; background: rgba(13,31,22,.8); border: 1px solid var(--line); color: var(--ink); }
+    .contact-grid a:hover { border-color: var(--green); }
+    .contact-grid span { color: var(--muted); font-size: .84rem; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: .88rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .footer-row p { margin: 0; }
+    @media (max-width: 900px) {
+      .hero, .split, .demo-grid, .cta { grid-template-columns: 1fr; }
+      .hero { padding-top: 54px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      nav { gap: 14px; }
+      section { padding: 44px 0; }
+      .report { max-width: 520px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      nav a:not(.keep) { display: none; }
+      .check, .contact-grid { grid-template-columns: 1fr; }
+      .cta { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="RuleWeight home"><span class="brand-mark" aria-hidden="true">↘</span>RuleWeight</a>
+      <nav aria-label="Main navigation">
+        <a href="#why">Why</a>
+        <a href="#checks">What it checks</a>
+        <a href="#try">Try it</a>
+        <a href="#help">Get help</a>
+        <a class="keep" href="https://github.com/SD9905/ruleweight">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" style="padding-bottom:28px">
+        <div>
+          <p class="eyebrow">Open source · Python 3.10+ · Zero dependencies</p>
+          <h1>Your AI agent reads your rules <span>before it reads your code.</span></h1>
+          <p class="lede">CLAUDE.md, AGENTS.md, Cursor rules and friends grow quietly. RuleWeight shows what they cost, where they repeat, and what to trim first — without uploading a single byte.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/SD9905/ruleweight">★ Star on GitHub</a>
+            <a class="btn ghost" href="#try">Try the quick weigh</a>
+            <a class="btn ghost" href="https://github.com/SD9905/ruleweight/issues/new?template=rule_review.yml">Get a free rule review</a>
+          </div>
+          <pre class="terminal" aria-label="Install and run commands"><span class="dim"># clone once, then point it at any repository</span>
+git clone https://github.com/SD9905/ruleweight.git
+cd ruleweight
+python ruleweight.py <span class="dim">/path/to/your/repo</span></pre>
+        </div>
+
+        <aside class="report" aria-label="Example RuleWeight report">
+          <div class="report-head"><span>RULE REPORT</span><span class="dot"></span></div>
+          <div class="report-row">
+            <div class="report-label"><span>CLAUDE.md</span><strong>36,268 chars</strong></div>
+            <div class="bar"><i style="width:82%"></i></div>
+          </div>
+          <div class="report-row">
+            <div class="report-label"><span>AGENTS.md</span><strong>1,784 chars</strong></div>
+            <div class="bar"><i style="width:5%;background:#83bfa1"></i></div>
+          </div>
+          <div class="report-row">
+            <div class="report-label"><span>Combined</span><strong>~9,513 tokens*</strong></div>
+            <div class="bar"><i style="width:66%;background:#d5b567"></i></div>
+          </div>
+          <div class="report-foot"><span class="pill">2 warnings</span><span>219-line CLAUDE.md · 15 repeated lines</span></div>
+          <p class="tiny" style="margin:18px 0 0">*Rough chars/4 estimate from the bundled example. Actual usage varies by client, task and tokenizer.</p>
+        </aside>
+      </section>
+
+      <section id="why">
+        <p class="eyebrow">The quiet tax</p>
+        <h2 class="section-title">More instructions is not the same as better instructions.</h2>
+        <p class="section-lede">Every always-on line competes with the actual task for attention and context budget. When the same rules are copied into four files, you pay for the duplication on every request — without gaining a single new requirement.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>It starts lean</h3>
+            <p>Five helpful rules. Then the next bug adds a warning, the next review adds a section, and the next tool adds another rules file.</p>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>It gets copied</h3>
+            <p>“Run the tests before saying done” ends up in CLAUDE.md, AGENTS.md, Cursor rules and the PR checklist. Now it lives in four places and drifts.</p>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>You stop noticing</h3>
+            <p>No build step fails when instruction debt grows. You only feel the symptom: shorter memory, missed rules, slower sessions, more repeated explanations.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="checks">
+        <p class="eyebrow">What RuleWeight sees</p>
+        <h2 class="section-title">A 30-second preflight for instruction files.</h2>
+        <p class="section-lede">It reads only the rule files that coding agents commonly load, plus local files a CLAUDE.md imports. Then it gives you three concrete signals and shows the heaviest offenders first.</p>
+        <div class="split">
+          <div>
+            <ul class="list">
+              <li><strong>Claude-loaded weight.</strong> Defaults to the published target: aim for under 200 lines per CLAUDE.md, warning at 40,000 characters per file at a 200K window. Follows local <code>@path</code> imports recursively.</li>
+              <li><strong>AGENTS.md budget.</strong> Adds your AGENTS.md files against a 32 KiB repo budget — an explicit upper bound for common Codex-style loading, not a claim about one exact task.</li>
+              <li><strong>Repeated guidance.</strong> Highlights non-trivial lines that appear in multiple instruction files so you know how many characters are being spent saying the same thing twice.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <p class="eyebrow" style="margin-bottom:12px">Watched conventions</p>
+            <ul class="check">
+              <li>CLAUDE.md &amp; CLAUDE.local.md</li>
+              <li>.claude/rules/**/*.md</li>
+              <li>AGENTS.md</li>
+              <li>GEMINI.md</li>
+              <li>.cursorrules</li>
+              <li>.cursor/rules/**/*.{md,mdc}</li>
+              <li>.windsurfrules</li>
+              <li>.windsurf/rules/**/*.md</li>
+              <li>.clinerules</li>
+              <li>.github/copilot-instructions.md</li>
+              <li>**/*.instructions.md</li>
+              <li>Local @path imports from CLAUDE.md</li>
+            </ul>
+            <p class="tiny" style="margin-top:20px">Skips .git, node_modules, virtualenvs, build output and caches. Read-only. No network requests. Machine names only describe file conventions; RuleWeight is not affiliated with those vendors.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="try">
+        <p class="eyebrow">Try it without installing</p>
+        <h2 class="section-title">Paste a rule file. It never leaves this tab.</h2>
+        <p class="section-lede">This quick weigh checks one file's raw length. The full CLI also follows imports, totals AGENTS.md bytes and spots duplicated lines across files.</p>
+        <div class="demo-grid">
+          <div>
+            <label for="rules" class="tiny" style="display:block;margin-bottom:8px">Paste CLAUDE.md or another rule file</label>
+            <textarea id="rules" spellcheck="false" placeholder="# Your rules&#10;- Run the tests before reporting done.&#10;..."></textarea>
+            <div class="actions" style="margin-top:14px;margin-bottom:0">
+              <button class="btn ghost" id="sampleBtn" type="button">Load a heavy sample</button>
+              <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="meter" aria-live="polite">
+            <p class="eyebrow" style="margin-bottom:16px">Quick weigh · single file</p>
+            <div class="meter-grid">
+              <div class="metric"><strong id="mChars">0</strong><span>characters</span></div>
+              <div class="metric"><strong id="mLines">0</strong><span>lines</span></div>
+              <div class="metric"><strong id="mTokens">0</strong><span>rough tokens</span></div>
+              <div class="metric"><strong id="mPct">0.00%</strong><span>of 200K window*</span></div>
+            </div>
+            <p class="verdict" id="verdict">Paste a file to weigh it.</p>
+            <p class="tiny" style="margin-bottom:0">Default Claude targets: under 200 lines and under 40,000 characters per loaded file at a 200K window. Rough token estimate: characters / 4. <a href="https://code.claude.com/docs/en/memory">Source ↗</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="help">
+        <div class="cta">
+          <div>
+            <p class="eyebrow" style="color:#1c4e35">Free second pair of eyes</p>
+            <h2>Open a free rule review.</h2>
+            <p>Share a public repo link or the non-sensitive files. I’ll reply with the three biggest cuts first and what to keep. No signup, no gate. Everything you post in a GitHub issue is public.</p>
+          </div>
+          <div>
+            <div class="actions" style="margin-bottom:0">
+              <a class="btn dark" href="https://github.com/SD9905/ruleweight/issues/new?template=rule_review.yml">Open a rule review →</a>
+              <a class="btn outline" href="https://github.com/SD9905/ruleweight">Star &amp; watch releases</a>
+            </div>
+            <small>To subscribe: on the repo, choose <strong>Watch → Custom → Releases</strong>. No email list, no spam.</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="padding-top:18px">
+        <p class="eyebrow">Need paid help?</p>
+        <h2 class="section-title">Pick the platform you already use.</h2>
+        <p class="section-lede">I’m Sara, the independent developer behind <a href="https://sd9905.github.io/ai-app-rescue/">AI App Rescue</a>. I trim oversized agent rules and fix broken builds, failing CI and buggy web apps — with a clear scope, a tested fix and before/after evidence. Work stays on-platform and scope is agreed before anything is paid.</p>
+        <div class="contact-grid">
+          <a href="https://www.fiverr.com/sara9905"><strong>Fiverr</strong><span>fiverr.com/sara9905 · small fixed-scope fixes</span></a>
+          <a href="https://www.upwork.com/freelancers/~01ccc03ae1affaec7a"><strong>Upwork</strong><span>AI App Rescue B. · hourly and longer rescues</span></a>
+          <a href="https://www.freelancer.com/u/aiapprescueb"><strong>Freelancer.com</strong><span>@aiapprescueb · fixed-price projects</span></a>
+          <a href="https://contra.com/ai_app_rescue_by_sara_xi0l8z0k/work"><strong>Contra</strong><span>AI App Rescue by Sara · independent projects</span></a>
+          <a href="https://mostaql.com/u/aiapprescue"><strong>Mostaql</strong><span>@aiapprescue · Arabic-language projects</span></a>
+          <a href="https://www.guru.com/"><strong>Guru</strong><span>Message account “AI App Rescue”</span></a>
+          <a href="https://www.peopleperhour.com/"><strong>PeoplePerHour</strong><span>Message account “AI App Rescue”</span></a>
+          <a href="https://app.usebraintrust.com/"><strong>Braintrust</strong><span>Message Sara Dana · longer engagements</span></a>
+          <a href="https://www.vibefix.co/"><strong>VibeFix</strong><span>@aiapprescue · AI-app bug bounties</span></a>
+          <a href="mailto:aiapprescue@gmail.com"><strong>Email</strong><span>aiapprescue@gmail.com</span></a>
+        </div>
+        <p class="tiny" style="margin-top:18px">Never send production passwords, private keys, full .env files or customer data in a first message. If a real secret leaked, rotate it first. Full handles and more channels are in <a href="https://github.com/SD9905/ruleweight/blob/main/CONTACT.md">CONTACT.md</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <p><strong style="color:var(--ink)">RuleWeight</strong> · MIT licensed · made by <a href="https://sd9905.github.io/ai-app-rescue/">AI App Rescue by Sara</a></p>
+      <p><a href="https://github.com/SD9905/ruleweight">GitHub</a> · <a href="https://github.com/SD9905/ruleweight/#readme">README</a> · <a href="https://github.com/SD9905/ruleweight/issues/new?template=rule_review.yml">Free review</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const rules = document.getElementById('rules');
+    const els = {
+      chars: document.getElementById('mChars'),
+      lines: document.getElementById('mLines'),
+      tokens: document.getElementById('mTokens'),
+      pct: document.getElementById('mPct'),
+      verdict: document.getElementById('verdict')
+    };
+    const fmt = n => n.toLocaleString('en-US');
+
+    function weigh() {
+      const text = rules.value;
+      const lines = text.length === 0 ? 0 : text.split(/\r\n|\r|\n/).length;
+      const chars = text.length;
+      const tokens = Math.ceil(chars / 4);
+      const pct = (tokens / 200000 * 100).toFixed(2);
+      els.chars.textContent = fmt(chars);
+      els.lines.textContent = fmt(lines);
+      els.tokens.textContent = '~' + fmt(tokens);
+      els.pct.textContent = pct + '%';
+      els.verdict.classList.remove('bad');
+      if (chars === 0) {
+        els.verdict.textContent = 'Paste a file to weigh it.';
+      } else if (lines > 200 || chars > 40000) {
+        els.verdict.classList.add('bad');
+        const reasons = [];
+        if (lines > 200) reasons.push(fmt(lines) + ' lines (target: under 200)');
+        if (chars > 40000) reasons.push(fmt(chars) + ' chars (warning: 40,000)');
+        els.verdict.textContent = 'Overweight for Claude-loaded rules: ' + reasons.join(' · ') + '. Time for a trim.';
+      } else {
+        els.verdict.textContent = 'Under the default Claude line and character targets. The CLI also checks imports and duplication.';
+      }
+    }
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      const lines = ['# Acme Shop — AI coding rules', ''];
+      for (let i = 1; i <= 215; i++) {
+        lines.push(`- Scenario ${i}: make the smallest useful change, explain the tradeoff, and attach the exact verification output.`);
+      }
+      rules.value = lines.join('\n');
+      weigh();
+      rules.focus();
+    });
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      rules.value = '';
+      weigh();
+      rules.focus();
+    });
+    rules.addEventListener('input', weigh);
+    weigh();
+  </script>
+</body>
+</html>
