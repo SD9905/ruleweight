@@ -1,6 +1,6 @@
 # RuleWeight
 
-![RuleWeight \u2014 weigh your AI agent rules](docs/assets/ruleweight-banner.svg)
+![RuleWeight — weigh your AI agent rules](docs/assets/ruleweight-banner.svg)
 
 **Your AI coding agent reads your rules before it reads your code. Make every line earn its place.**
 
@@ -11,10 +11,10 @@ No install. No account. No upload. Python 3.10+ reads local files only.
 ```console
 $ python ruleweight.py .
 
-RuleWeight v0.1.0 \u00b7 root: .
+RuleWeight v0.1.0 · root: .
 ==========================================================
-Weight : 38,052 chars \u00b7 ~9,513 tokens (rough) \u00b7 4.76% of a 200,000 window
-Files  : 2 direct \u00b7 0 imported
+Weight : 38,052 chars · ~9,513 tokens (rough) · 4.76% of a 200,000 window
+Files  : 2 direct · 0 imported
 Verdict: Needs a trim (2 warnings)
 
 FILES (heaviest first)
@@ -23,9 +23,9 @@ FILES (heaviest first)
        23     1,784  AGENTS.md          AGENTS.md
 
 FINDINGS
-[WARN] claude-heavy \u2014 A Claude-loaded rule file is heavier than the published target
+[WARN] claude-heavy — A Claude-loaded rule file is heavier than the published target
        CLAUDE.md: 219 lines, 36,268 chars. Target: under 200 lines per CLAUDE.md ...
-[WARN] repeated-guidance \u2014 The same guidance is repeated across instruction files
+[WARN] repeated-guidance — The same guidance is repeated across instruction files
        1,417 duplicated chars across 15 repeated line(s), about 3.7% ...
 ```
 
@@ -33,7 +33,7 @@ The full output is in [docs/sample-report.md](docs/sample-report.md). A tiny cle
 
 ## Why this exists
 
-Official Claude Code guidance says files over 200 lines consume more context and may reduce adherence, and warns at 40,000 characters per loaded file at a 200K window. [Claude Code memory docs \u2197](https://code.claude.com/docs/en/memory)
+Official Claude Code guidance says files over 200 lines consume more context and may reduce adherence, and warns at 40,000 characters per loaded file at a 200K window. [Claude Code memory docs ↗](https://code.claude.com/docs/en/memory)
 
 Most repos now carry at least one instruction file. Many carry the same rules copied between `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, Copilot instructions and a docs folder. That produces a quiet tax on every request: context spent before the task starts, repeated or conflicting guidance, and less room for the code that matters.
 
@@ -92,9 +92,9 @@ It ignores `.git`, `node_modules`, virtualenvs, build outputs and caches. It doe
 
 ### Three useful signals
 
-1. **Claude-loaded weight** \u2014 warns when a Claude-loaded file is over 200 lines or 40,000 characters. RuleWeight also follows existing local files referenced with `@path` in a CLAUDE.md, including import chains.
-2. **AGENTS.md budget** \u2014 sums your `AGENTS.md` files and compares them with a conservative 32 KiB repo total. Codex walks from repo root toward the working directory and can hit its default budget; the repo-wide total here is an upper bound, not an exact per-task measurement.
-3. **Repeated guidance** \u2014 finds non-trivial lines copied across different instruction files, so you can move shared advice to one canonical place instead of paying for it in every file.
+1. **Claude-loaded weight** — warns when a Claude-loaded file is over 200 lines or 40,000 characters. RuleWeight also follows existing local files referenced with `@path` in a CLAUDE.md, including import chains.
+2. **AGENTS.md budget** — sums your `AGENTS.md` files and compares them with a conservative 32 KiB repo total. Codex walks from repo root toward the working directory and can hit its default budget; the repo-wide total here is an upper bound, not an exact per-task measurement.
+3. **Repeated guidance** — finds non-trivial lines copied across different instruction files, so you can move shared advice to one canonical place instead of paying for it in every file.
 
 ## Honest limits
 
@@ -103,7 +103,7 @@ RuleWeight is a lightweight preflight, not a judge of whether your instructions 
 - Token numbers are **rough estimates** (`characters / 4`). Actual tokenization varies by model, code and language.
 - Different clients load different files at different times. RuleWeight reports the whole repo footprint as an upper bound unless it says otherwise.
 - It checks presence, size and repetition. It cannot tell whether a rule is correct, useful, contradictory or followed.
-- It is read-only. It never "fixes" your rules for you \u2014 that is a human decision.
+- It is read-only. It never "fixes" your rules for you — that is a human decision.
 - Thresholds may change as vendors update their documentation. Override the defaults with flags when your stack says something different.
 
 ## Put it in CI
@@ -129,7 +129,7 @@ If you vendor RuleWeight into your repo as `tools/ruleweight.py`, point the last
 
 ## The 7-minute rule diet
 
-1. **Move reference material out.** Long examples, changelogs and background belong in `docs/` or an on-demand skill \u2014 not in a file loaded on every prompt.
+1. **Move reference material out.** Long examples, changelogs and background belong in `docs/` or an on-demand skill — not in a file loaded on every prompt.
 2. **Keep one canonical rule per topic.** Stop copying the same 15 bullets into CLAUDE.md, AGENTS.md, Cursor rules and PR template comments.
 3. **Put local conventions near the code.** Directory-scoped rules are for that directory; keep root rules short.
 4. **Keep commands near the top.** Real commands and constraints are cheaper to obey than aspirational prose.
@@ -144,11 +144,11 @@ Open a **[Free Rule Review](../../issues/new?template=rule_review.yml)** issue w
 
 This is a public issue by default. Do not share confidential material. If you want a private engagement, use one of the channels below.
 
-Star the repo to bookmark it, and choose **Watch \u2192 Custom \u2192 Releases** to get notified only when there is a new check or fix. No email list, no noise.
+Star the repo to bookmark it, and choose **Watch → Custom → Releases** to get notified only when there is a new check or fix. No email list, no noise.
 
 ## Want a human hand?
 
-I am Sara, an independent developer behind **AI App Rescue**. I trim oversized agent rules and fix broken builds, failing CI and buggy web apps \u2014 with a clear scope, a tested fix and before/after evidence.
+I am Sara, an independent developer behind **AI App Rescue**. I trim oversized agent rules and fix broken builds, failing CI and buggy web apps — with a clear scope, a tested fix and before/after evidence.
 
 Pick whichever channel you already use. Full contact details and handles are in **[CONTACT.md](CONTACT.md)**.
 
@@ -162,15 +162,15 @@ Pick whichever channel you already use. Full contact details and handles are in 
 | **Freelancer.com** | [@aiapprescueb](https://www.freelancer.com/u/aiapprescueb) | Fixed-price projects |
 | **Contra** | [AI App Rescue by Sara](https://contra.com/ai_app_rescue_by_sara_xi0l8z0k/work) | Independent projects |
 | **Mostaql** | [@aiapprescue](https://mostaql.com/u/aiapprescue) | Arabic-language projects |
-| **PeoplePerHour** | [PeoplePerHour profile login](https://www.peopleperhour.com/) \u2014 account **AI App Rescue** | Project proposals |
-| **Guru** | [Guru account login](https://www.guru.com/) \u2014 account **AI App Rescue** | Quoted projects |
-| **Braintrust** | [Braintrust talent network](https://app.usebraintrust.com/) \u2014 **Sara Dana** | Longer engagements |
-| **VibeFix** | [VibeFix](https://www.vibefix.co/) \u2014 **@aiapprescue** | AI-app bug bounties |
+| **PeoplePerHour** | [PeoplePerHour profile login](https://www.peopleperhour.com/) — account **AI App Rescue** | Project proposals |
+| **Guru** | [Guru account login](https://www.guru.com/) — account **AI App Rescue** | Quoted projects |
+| **Braintrust** | [Braintrust talent network](https://app.usebraintrust.com/) — **Sara Dana** | Longer engagements |
+| **VibeFix** | [VibeFix](https://www.vibefix.co/) — **@aiapprescue** | AI-app bug bounties |
 | **Email** | [aiapprescue@gmail.com](mailto:aiapprescue@gmail.com) | Anything else |
 
 </div>
 
-Prefer to keep things on-platform? Great \u2014 every one of those accounts can be contacted through that platform. No need to share production secrets in a first message.
+Prefer to keep things on-platform? Great — every one of those accounts can be contacted through that platform. No need to share production secrets in a first message.
 
 ## Contributing
 
@@ -185,7 +185,7 @@ Good first contributions: support for another real instruction-file convention, 
 
 ## License
 
-MIT \u2014 see [LICENSE](LICENSE). RuleWeight is independent and is not affiliated with or endorsed by Anthropic, OpenAI, Cursor, GitHub, Google, Windsurf, Cline or any other product named here. Product names are used only to describe the files people commonly check in.
+MIT — see [LICENSE](LICENSE). RuleWeight is independent and is not affiliated with or endorsed by Anthropic, OpenAI, Cursor, GitHub, Google, Windsurf, Cline or any other product named here. Product names are used only to describe the files people commonly check in.
 
 ---
 
