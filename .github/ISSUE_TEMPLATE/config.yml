@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private or paid help — all contact channels
+    url: https://github.com/SD9905/ruleweight/blob/main/CONTACT.md
+    about: Prefer a private conversation? Use email or any of the freelance platforms listed here.
+  - name: AI App Rescue by Sara
+    url: https://sd9905.github.io/ai-app-rescue/
+    about: Fixes for AI-built and hand-built web apps: bugs, broken builds and failing CI.
