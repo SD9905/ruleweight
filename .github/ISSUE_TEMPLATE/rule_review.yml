@@ -1,0 +1,58 @@
+name: Free rule review
+description: Share your public agent-instruction files for a free public trim review.
+title: "[Rule review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public post — do not include secrets, API keys, customer data or private URLs.** Remove anything confidential before submitting.
+
+        A rule review looks at the size, structure and repetition in your always-on agent instructions. It is advice, not a code audit.
+  - type: input
+    id: repo
+    attributes:
+      label: Public repository or gist
+      description: A link anyone can read without logging in.
+      placeholder: https://github.com/you/your-project
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Main AI coding tool
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - GitHub Copilot
+        - Gemini CLI
+        - Windsurf
+        - Cline
+        - Other / more than one
+    validations:
+      required: true
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: What is going wrong?
+      description: Rules being missed, short memory, slow sessions, repeated guidance, or just curious how heavy the setup is?
+      placeholder: The agent forgets our test commands and suggests old ones...
+    validations:
+      required: true
+  - type: textarea
+    id: local_output
+    attributes:
+      label: Local RuleWeight output (optional)
+      description: Paste the output of `python ruleweight.py . --markdown` if you already ran it.
+      render: markdown
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before posting
+      options:
+        - label: I removed secrets, credentials, customer details and private links.
+          required: true
+        - label: The repository or files are public and I am allowed to share them.
+          required: true
+        - label: I understand this is a public opinion, not a guarantee or a security audit.
+          required: true
