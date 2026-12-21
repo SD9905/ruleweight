@@ -1,0 +1,219 @@
+# Acme Shop — AI coding rules
+
+## Mission
+
+Help maintain the Acme Shop storefront safely. These rules are loaded at the start of every session.
+
+- Always verify behavior with a focused automated test before reporting that any task is complete.
+- Prefer small reviewable diffs and explain every behavior change in the pull request description.
+- Never commit .env files, access tokens, private keys, or customer data to the repository history.
+- Use the project package manager and lockfile; do not switch package managers halfway through a task.
+- Run lint, type checks, and the relevant test suite after the final edit instead of assuming they pass.
+- Read surrounding code before editing so local patterns and existing helper functions are reused.
+- Keep comments focused on why a non-obvious decision was made instead of restating the code.
+- When a command fails, inspect the full error and gather evidence before proposing another fix.
+- Do not rewrite unrelated modules or upgrade dependencies that are outside the agreed scope.
+- Ask before changing database schemas, authentication rules, payment code, or deployment settings.
+- Preserve public APIs unless the task explicitly requires a breaking change and migration notes.
+- Use descriptive names and keep functions small enough to test without extra mocking.
+- Update the README or inline docs when a user-facing command, option, or workflow changes.
+- If the requirements are ambiguous, state your assumption and confirm it before building further.
+- Report what was verified, what was not verified, and any remaining risk in the final summary.
+
+## Detailed engineering handbook
+
+- Scenario 1: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 2: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 3: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 4: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 5: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 6: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 7: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 8: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 9: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 10: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 11: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 12: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 13: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 14: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 15: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 16: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 17: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 18: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 19: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 20: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 21: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 22: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 23: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 24: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 25: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 26: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 27: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 28: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 29: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 30: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 31: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 32: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 33: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 34: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 35: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 36: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 37: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 38: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 39: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 40: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 41: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 42: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 43: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 44: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 45: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 46: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 47: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 48: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 49: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 50: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 51: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 52: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 53: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 54: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 55: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 56: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 57: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 58: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 59: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 60: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 61: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 62: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 63: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 64: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 65: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 66: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 67: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 68: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 69: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 70: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 71: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 72: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 73: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 74: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 75: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 76: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 77: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 78: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 79: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 80: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 81: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 82: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 83: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 84: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 85: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 86: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 87: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 88: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 89: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 90: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 91: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 92: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 93: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 94: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 95: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 96: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 97: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 98: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 99: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 100: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 101: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 102: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 103: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 104: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 105: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 106: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 107: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 108: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 109: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 110: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 111: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 112: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 113: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 114: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 115: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 116: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 117: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 118: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 119: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 120: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 121: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 122: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 123: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 124: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 125: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 126: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 127: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 128: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 129: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 130: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 131: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 132: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 133: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 134: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 135: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 136: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 137: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 138: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 139: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 140: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 141: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 142: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 143: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 144: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 145: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 146: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 147: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 148: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 149: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 150: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 151: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 152: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 153: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 154: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 155: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 156: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 157: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 158: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 159: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 160: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 161: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 162: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 163: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 164: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 165: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 166: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 167: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 168: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 169: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 170: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 171: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 172: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 173: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 174: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 175: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 176: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 177: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 178: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 179: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 180: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 181: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 182: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 183: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 184: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 185: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 186: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 187: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 188: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 189: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 190: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 191: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 192: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 193: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 194: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
+- Scenario 195: read the surrounding implementation, make the smallest useful change that addresses this case, and attach the relevant verification output to the delivery note.
